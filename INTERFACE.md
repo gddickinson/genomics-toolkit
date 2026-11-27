@@ -13,6 +13,7 @@ module) + a `_demo()` with synthetic ground truth + `_run()` building a Result +
 | `docs/methods.md` | Per tool: algorithm, assumptions, validation as measured, references |
 | `docs/img/` | Screenshots used by the README |
 | `run_web.py` | Start the web app on http://127.0.0.1:8274 (`--host` only for containers) |
+| `app.sh`, `start.sh`, `stop.sh` | Start/stop the web app in the background (`./app.sh start\|stop\|status\|restart [--port N] [--open]`; pid, port and log in `.run/`, git-ignored); first start creates `.venv` if needed |
 | `Dockerfile` | Container image (python:3.12-slim + genokit; entrypoint `python -m genokit`) |
 | `pipelines/` | `Snakefile` + `config.yaml` (Snakemake), `main.nf` (Nextflow DSL2), `README.md` (workflow managers, containers) |
 | `pyproject.toml`, `requirements*.txt` | Package metadata, pinned dependencies (numpy, scipy, scikit-learn, pandas, fastapi ...) |
