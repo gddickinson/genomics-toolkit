@@ -1,0 +1,26 @@
+[project]
+name = "genomics-toolkit"
+version = "0.1.0"
+description = "From reads to variants and cancer genomics: FASTQ QC, k-mer analysis, alignment, variant calling, VCF filtering, copy-number segmentation, purity, mutational signatures and CRISPR guide design, with Snakemake, Nextflow and Docker examples."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "George Dickinson" }]
+
+[project.scripts]
+genokit = "genokit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["genokit*"]
+
+[tool.setuptools.package-data]
+"genokit.web" = ["static/*", "static/**/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

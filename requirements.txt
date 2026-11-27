@@ -1,0 +1,2 @@
+# Core package only (no web app). Optional extras are listed in README "Optional".
+-r requirements-web.txt

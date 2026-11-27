@@ -1,0 +1,42 @@
+/* Genomics & Variant Analysis Toolkit: accent palette and page styles (theme in style.css). Change the three accents per project. */
+:root { --accent:#a6ff3e; --accent2:#ff6b3d; --accent3:#3ee8ff; --glow:color-mix(in srgb, #a6ff3e 13%, transparent); }
+button, .btn, .seg button.on { color:#041016; }
+.hero .btn { margin-right:10px; }
+.two > *, .side > *, .row > * { min-width:0; }
+.hide { display:none !important; }
+.card .tag { margin-top:6px; }
+/* tooltips */
+.tip { display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%; font:600 11px var(--mono);
+  color:var(--bg); background:var(--mute); cursor:help; position:relative; vertical-align:1px; margin-left:3px; }
+.tip:hover, .tip:focus { background:var(--accent); outline:none; }
+.tip::after { content:attr(data-tip); position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%);
+  width:max-content; max-width:280px; background:#080b17; color:var(--ink); border:1px solid var(--accent); border-radius:4px;
+  padding:8px 10px; font:400 13px/1.45 var(--sans); text-align:left; white-space:normal; z-index:20; opacity:0;
+  pointer-events:none; transition:opacity .12s; box-shadow:0 8px 30px rgba(0,0,0,.6); }
+.tip:hover::after, .tip:focus::after { opacity:1; }
+.tip.demo::after { display:none; }
+.tile .tip::after { left:0; transform:none; }
+/* tool page */
+.side { grid-template-columns:320px 1fr; }
+.ctl.chk label { display:flex; gap:8px; align-items:center; color:var(--ink); }
+.help summary { cursor:pointer; font:600 13px var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--accent); }
+.tile b small { font-size:13px; color:var(--mute); margin-left:4px; }
+.rgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; align-items:start; }
+.rgrid > .span { grid-column:1 / -1; }
+.rgrid figure { margin:0; } figcaption { font-size:13px; color:var(--mute); margin-top:4px; }
+.imgwrap { position:relative; line-height:0; border:1px solid var(--line); border-radius:4px; overflow:hidden; background:#000; }
+.imgwrap img { width:100%; height:auto; image-rendering:pixelated; }
+.imgwrap .ovl { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.tbl { max-height:420px; overflow:auto; } .num { font:13px var(--mono); text-align:right; white-space:nowrap; }
+button.sm { padding:2px 8px; font-size:11px; margin:0 0 0 8px; vertical-align:2px; }
+svg.plot { width:100%; height:auto; background:rgba(3,5,10,.6); border:1px solid var(--line); border-radius:4px; }
+svg.plot text { fill:var(--mute); font:11px var(--mono); } svg.plot text.axl { fill:var(--ink); font-size:12px; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px; font:12px var(--mono); color:var(--mute); margin-top:6px; }
+.legend i { display:inline-block; width:12px; height:3px; margin-right:6px; vertical-align:middle; }
+.pager { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:30px; }
+.stages { counter-reset:st; padding-left:0; list-style:none; }
+.stages li { counter-increment:st; position:relative; padding:10px 14px 10px 50px; margin:8px 0; border:1px solid var(--line); border-radius:6px; background:rgba(12,16,32,.7); }
+.stages li::before { content:counter(st); position:absolute; left:14px; top:10px; font:600 18px var(--mono); color:var(--accent2); }
+.gloss > div { padding:8px 0; border-bottom:1px solid var(--line); } .gloss dt { font-weight:600; color:var(--accent); } .gloss dd { margin:2px 0 0; }
+.md h1 { font-size:30px; } .md h2 { font-size:21px; } .md h3 { font-size:14px; }
+@media (max-width:760px) { .side { grid-template-columns:1fr; } .rgrid { grid-template-columns:1fr; } .tip::after { max-width:220px; } }

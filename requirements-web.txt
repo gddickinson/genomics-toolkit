@@ -1,0 +1,13 @@
+# Everything the package, web app, static build and tests need (pinned; Python 3.12).
+numpy==2.5.5
+scipy==1.18.1
+scikit-image==0.26.0
+scikit-learn==1.9.1
+pandas==3.1.1
+pillow==13.0.0
+tifffile==2026.11.26
+fastapi==0.162.2
+uvicorn==0.54.0
+httpx==0.28.1
+python-multipart==0.0.34
+pytest==9.2.0

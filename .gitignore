@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+**/.DS_Store
+/.venv/
+/site/
+/results/
+.pytest_cache/
+.ruff_cache/
+/pipeline_out/

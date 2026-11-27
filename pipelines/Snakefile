@@ -1,0 +1,125 @@
+# Germline variant pipeline with Snakemake: simulate -> QC -> trim -> map -> call -> filter -> annotate.
+# Every step is one genokit command; Snakemake works out the order from the input/output files.
+#
+#   snakemake -s pipelines/Snakefile --cores 2                      # run (from the repository root)
+#   snakemake -s pipelines/Snakefile -n                             # dry run: show what would run
+#   snakemake -s pipelines/Snakefile --use-singularity / --sdm apptainer   # run inside the container
+#   snakemake -s pipelines/Snakefile --config data=/path/to/my_data      # your own reference.fa / genes.gff3 / reads.fastq
+#
+# The same DAG runs without Snakemake: python scripts/run_pipeline.py
+
+configfile: "pipelines/config.yaml"
+
+DATA = config.get("data", "pipeline_out/data")
+OUT = config.get("out", "pipeline_out/results")
+PY = config.get("python", "python")
+GENOKIT = f"{PY} -m genokit"
+
+# Run the steps in this container image when --use-singularity / --sdm apptainer is given (see Dockerfile).
+container: "docker://genokit:0.1.0"
+
+
+rule all:
+    input:
+        f"{OUT}/qc/result.json",
+        f"{OUT}/coverage/result.json",
+        f"{OUT}/annotate/annotated.vcf",
+
+
+rule simulate:
+    output:
+        ref=f"{DATA}/reference.fa",
+        gff=f"{DATA}/genes.gff3",
+        reads=f"{DATA}/reads.fastq",
+        truth=f"{DATA}/truth.vcf",
+    log:
+        f"{OUT}/logs/simulate.log",
+    shell:
+        "{GENOKIT} simulate {DATA} > {log} 2>&1"
+
+
+rule qc:
+    input:
+        f"{DATA}/reads.fastq",
+    output:
+        f"{OUT}/qc/result.json",
+    log:
+        f"{OUT}/logs/qc.log",
+    shell:
+        "{GENOKIT} run fastq_qc {input} -o {OUT}/qc > {log} 2>&1"
+
+
+rule trim:
+    input:
+        f"{DATA}/reads.fastq",
+    output:
+        f"{OUT}/trim/trimmed.fastq",
+    params:
+        q=config.get("quality_cutoff", 20),
+    log:
+        f"{OUT}/logs/trim.log",
+    shell:
+        "{GENOKIT} run fastq_trim {input} -p quality_cutoff={params.q} -o {OUT}/trim > {log} 2>&1"
+
+
+rule map:
+    input:
+        ref=f"{DATA}/reference.fa",
+        reads=f"{OUT}/trim/trimmed.fastq",
+    output:
+        f"{OUT}/map/aligned.sam",
+    threads: 1
+    log:
+        f"{OUT}/logs/map.log",
+    shell:
+        "{GENOKIT} run read_mapper {input.ref} {input.reads} -o {OUT}/map > {log} 2>&1"
+
+
+rule coverage:
+    input:
+        f"{OUT}/map/aligned.sam",
+    output:
+        f"{OUT}/coverage/result.json",
+    log:
+        f"{OUT}/logs/coverage.log",
+    shell:
+        "{GENOKIT} run coverage_stats {input} -o {OUT}/coverage > {log} 2>&1"
+
+
+rule call:
+    input:
+        ref=f"{DATA}/reference.fa",
+        sam=f"{OUT}/map/aligned.sam",
+    output:
+        f"{OUT}/call/calls.vcf",
+    params:
+        min_qual=config.get("min_qual", 20),
+    log:
+        f"{OUT}/logs/call.log",
+    shell:
+        "{GENOKIT} run germline_caller {input.ref} {input.sam} -p min_qual={params.min_qual} "
+        "-o {OUT}/call > {log} 2>&1"
+
+
+rule filter:
+    input:
+        f"{OUT}/call/calls.vcf",
+    output:
+        f"{OUT}/filter/filtered.vcf",
+    log:
+        f"{OUT}/logs/filter.log",
+    shell:
+        "{GENOKIT} run vcf_filter {input} -o {OUT}/filter > {log} 2>&1"
+
+
+rule annotate:
+    input:
+        ref=f"{DATA}/reference.fa",
+        gff=f"{DATA}/genes.gff3",
+        vcf=f"{OUT}/filter/filtered.vcf",
+    output:
+        f"{OUT}/annotate/annotated.vcf",
+    log:
+        f"{OUT}/logs/annotate.log",
+    shell:
+        "{GENOKIT} run variant_annotate {input.ref} {input.gff} {input.vcf} -o {OUT}/annotate > {log} 2>&1"

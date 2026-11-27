@@ -1,0 +1,6 @@
+# Settings for pipelines/Snakefile (override with --config key=value).
+data: pipeline_out/data        # folder with reference.fa, genes.gff3, reads.fastq (simulated if missing)
+out: pipeline_out/results      # results folder
+python: python                 # interpreter that has genokit installed
+quality_cutoff: 20             # fastq_trim 3' quality cutoff (Phred)
+min_qual: 20                   # germline_caller minimum QUAL
