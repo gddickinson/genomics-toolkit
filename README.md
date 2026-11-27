@@ -71,7 +71,8 @@ python -m genokit run germline_caller            # runs on the synthetic demo da
 ./app.sh status               # also: ./app.sh start | stop | restart  [--port N] [--open]
 ```
 
-The first start uses `$PYTHON`, `./.venv` or `python3` if it has the packages in `requirements-web.txt`;
+On a Mac you can also double-click **Start.command** / **Stop.command** in Finder (they run the same
+commands in a Terminal window). The first start uses `$PYTHON`, `./.venv` or `python3` if it has the packages in `requirements-web.txt`;
 otherwise it creates `./.venv` and installs them (about a minute). The server runs in the background (log:
 `.run/web.log`); `./stop.sh` also stops one the Project Hub started from this folder. In a terminal or on Windows:
 `pip install -r requirements-web.txt` then `python run_web.py` (Ctrl-C stops it).
